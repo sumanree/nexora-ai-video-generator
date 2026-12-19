@@ -2,95 +2,83 @@
 import streamlit as st
 
 st.set_page_config(
-    page_title="NEXORA AI AGENT",
+    page_title="NEXORA AI",
     page_icon="🤖",
     layout="wide"
 )
 
-st.title("🤖 NEXORA AI AGENT")
-st.subheader("Your Personal AI Content Studio")
-st.success("Welcome Suman! Your AI Agent is ready.")
+st.title("🤖 NEXORA AI - MASTER AGENT")
+st.success("Your Personal AI Studio")
 
-st.divider()
-
-story = st.text_area(
-    "✍️ Apni video ki story likho",
-    placeholder="Example: Kekda bazaar mein reporter ban gaya..."
+st.sidebar.title("NEXORA MENU")
+menu = st.sidebar.radio(
+    "Choose Your Work",
+    ["Dashboard", "Video Maker", "Voice Over",
+     "Thumbnail Maker", "Social Media", "About"]
 )
 
-col1, col2 = st.columns(2)
+if menu == "Dashboard":
+    st.header("Welcome Suman Ree!")
+    st.write("Your personal AI content assistant.")
+    st.info("Create videos, scripts, thumbnails and social posts.")
 
-with col1:
+elif menu == "Video Maker":
+    st.header("🎬 AI Video Maker")
+    story = st.text_area("Enter your video story")
     language = st.selectbox(
-        "Video Language",
-        ["Hindi", "Bengali", "Assamese", "English"]
+        "Language", ["Hindi", "Bengali", "Assamese", "English"]
     )
-
-with col2:
     duration = st.selectbox(
-        "Video Duration",
-        ["15 Seconds", "30 Seconds", "1 Minute", "3 Minutes"]
+        "Duration", ["15 Seconds", "30 Seconds", "1 Minute", "5 Minutes"]
     )
 
-style = st.selectbox(
-    "Video Style",
-    ["Comedy", "Facts", "Motivation", "News", "Devotional"]
-)
+    if st.button("Create Video Plan"):
+        if story.strip():
+            st.subheader("Scene Planner")
+            st.write("Scene 1: Introduction")
+            st.write("Scene 2: Main action")
+            st.write("Scene 3: Funny or emotional moment")
+            st.write("Scene 4: Ending")
 
-if st.button("🚀 CREATE MY CONTENT PLAN", type="primary"):
-    if story.strip():
+            st.subheader("Voice Over")
+            st.write(story)
 
-        st.header("🎬 Your Content Plan")
+            st.subheader("AI Video Prompt")
+            st.code(
+                f"Create a {duration} {language} video. "
+                f"Vertical 9:16. Story: {story}"
+            )
+        else:
+            st.warning("Please enter your story.")
 
-        st.subheader("1. Video Story")
-        st.write(story)
+elif menu == "Voice Over":
+    st.header("🎤 Voice Over Studio")
+    text = st.text_area("Enter voice-over text")
+    voice = st.selectbox("Voice", ["Male", "Female"])
+    if st.button("Prepare Voice Script"):
+        st.write(text)
+        st.success(f"{voice} voice script ready.")
 
-        st.subheader("2. Video Settings")
-        st.write(f"Language: {language}")
-        st.write(f"Duration: {duration}")
-        st.write(f"Style: {style}")
-        st.write("Format: Vertical 9:16")
-
-        st.subheader("3. Voice-over Script")
-        st.write(story)
-
-        st.subheader("4. AI Video Prompt")
-        st.write(
-            f"Create a {style} video in {language}, "
-            f"vertical 9:16 format. Story: {story}"
+elif menu == "Thumbnail Maker":
+    st.header("🖼️ Thumbnail Studio")
+    title = st.text_input("Thumbnail headline")
+    if st.button("Create Thumbnail Prompt"):
+        st.code(
+            f"Create a vertical 9:16 HD Facebook Reel thumbnail "
+            f"with bold headline: {title}"
         )
 
-        st.subheader("5. Facebook Caption")
-        st.write(story)
+elif menu == "Social Media":
+    st.header("📱 Social Media Studio")
+    caption = st.text_area("Enter your post topic")
+    if st.button("Prepare Social Post"):
+        st.write(caption)
+        st.write("#NEXORAAI #FacebookReels #YouTubeShorts")
 
-        st.subheader("6. Hashtags")
-        st.write("#NEXORAAI #FacebookReels #AIContent")
-
-        st.success("Your content plan is ready!")
-
-        st.download_button(
-            "📥 Download Content Plan",
-            data=f"""
-NEXORA AI CONTENT PLAN
-
-Story: {story}
-Language: {language}
-Duration: {duration}
-Style: {style}
-Format: 9:16
-
-AI Video Prompt:
-Create a {style} video in {language}.
-Story: {story}
-
-Facebook Hashtags:
-#NEXORAAI #FacebookReels #AIContent
-""",
-            file_name="nexora_content_plan.txt"
-        )
-
-    else:
-        st.warning("Please enter your video story first.")
+elif menu == "About":
+    st.header("About NEXORA AI")
+    st.write("Created for Suman Ree.")
+    st.write("Personal AI Content Agent")
 
 st.divider()
-st.caption("NEXORA AI | Created for Suman Ree")
+st.caption("NEXORA AI | Master Agent")

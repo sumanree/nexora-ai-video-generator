@@ -1,5 +1,7 @@
 
 import streamlit as st
+from gtts import gTTS
+from io import BytesIO
 
 st.set_page_config(
     page_title="NEXORA AI",
@@ -11,6 +13,7 @@ st.title("🤖 NEXORA AI - MASTER AGENT")
 st.success("Your Personal AI Studio")
 
 st.sidebar.title("NEXORA MENU")
+
 menu = st.sidebar.radio(
     "Choose Your Work",
     ["Dashboard", "Video Maker", "Voice Over",
@@ -18,9 +21,9 @@ menu = st.sidebar.radio(
 )
 
 if menu == "Dashboard":
-    st.header("Welcome Suman Ree!")
+    st.header("Welcome to NEXORA AI!")
     st.write("Your personal AI content assistant.")
-    st.info("Create videos, scripts, thumbnails and social posts.")
+    st.info("Create videos, voice scripts, thumbnails and social posts.")
 
 elif menu == "Video Maker":
     st.header("🎬 AI Video Maker")
@@ -39,10 +42,8 @@ elif menu == "Video Maker":
             st.write("Scene 2: Main action")
             st.write("Scene 3: Funny or emotional moment")
             st.write("Scene 4: Ending")
-
             st.subheader("Voice Over")
             st.write(story)
-
             st.subheader("AI Video Prompt")
             st.code(
                 f"Create a {duration} {language} video. "
@@ -53,11 +54,46 @@ elif menu == "Video Maker":
 
 elif menu == "Voice Over":
     st.header("🎤 Voice Over Studio")
-    text = st.text_area("Enter voice-over text")
-    voice = st.selectbox("Voice", ["Male", "Female"])
-    if st.button("Prepare Voice Script"):
-        st.write(text)
-        st.success(f"{voice} voice script ready.")
+
+    voice_text = st.text_area("Enter voice-over text")
+
+    language = st.selectbox(
+        "Select Language",
+        ["Hindi", "English", "Bengali", "Assamese"]
+    )
+
+    language_codes = {
+        "Hindi": "hi",
+        "English": "en",
+        "Bengali": "bn",
+        "Assamese": "as"
+    }
+
+    if st.button("🎤 Generate Voice"):
+        if voice_text.strip():
+            try:
+                audio = BytesIO()
+                tts = gTTS(
+                    text=voice_text,
+                    lang=language_codes[language]
+                )
+                tts.write_to_fp(audio)
+                audio.seek(0)
+
+                st.success("Voice generated!")
+                st.audio(audio, format="audio/mp3")
+
+                st.download_button(
+                    "⬇️ Download Voice",
+                    data=audio.getvalue(),
+                    file_name="nexora_voice.mp3",
+                    mime="audio/mp3"
+                )
+
+            except Exception as e:
+                st.error(f"Voice error: {e}")
+        else:
+            st.warning("Pehle voice-over text likho.")
 
 elif menu == "Thumbnail Maker":
     st.header("🖼️ Thumbnail Studio")
@@ -77,7 +113,7 @@ elif menu == "Social Media":
 
 elif menu == "About":
     st.header("About NEXORA AI")
-    st.write("Created for Suman Ree.")
+    st.write("Created for your personal content workflow.")
     st.write("Personal AI Content Agent")
 
 st.divider()

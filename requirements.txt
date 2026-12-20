@@ -1,6 +1,2 @@
-
-streamlit
 gTTS
-pillow
-requests
-moviepy
+

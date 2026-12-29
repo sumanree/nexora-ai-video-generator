@@ -1,4 +1,4 @@
- 
+ "groq",
 dependencies = [
     "streamlit>=1.61.1",
     "gTTS",

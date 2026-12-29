@@ -1,11 +1,4 @@
-groq
-streamlit
-groq
-gTTS
-requests
-beautifulsoup4
-Pillow
-imageio-ffmpeg
 
+streamlit
 gTTS
 groq
